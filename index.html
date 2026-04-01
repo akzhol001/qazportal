@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>Сіздің орналасқан қалаңызды таңдаңыз
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QazPortal | 2026 Жаңалықтар порталы + Мультимедиа + Telegram Bot</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Leaflet for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            opacity: 0;
+            animation: bodyFadeIn 0.6s ease-in-out forwards;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .main-nav,
+        body.dark-mode .card,
+        body.dark-mode .news-detail-page,
+        body.dark-mode .profile-page,
+        body.dark-mode .admin-panel,
+        body.dark-mode .contact-main,
+        body.dark-mode .contact-form-section,
+        body.dark-mode .share-modal-content {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .filter-btn {
+            background: #334155;
+            color: #e2e8f0;
+            border-color: #475569;
+        }
+        
+        body.dark-mode .card-excerpt,
+        body.dark-mode .card-meta {
+            color: #94a3b8;
+        }
+        
+        body.dark-mode .profile-stat {
+            background: #334155;
+        }
+        
+        body.dark-mode .profile-form {
+            background: #0f172a;
+        }
+        
+        body.dark-mode .admin-form {
+            background: #0f172a;
+        }
+        
+        body.dark-mode .admin-news-item {
+            background: #334155;
+        }
+        
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .share-link-input input {
+            background: #334155;
+            border-color: #475569;
+            color: white;
+        }
+        
+        body.dark-mode .media-content {
+            background: #0f172a;
+        }
+        
+        body.dark-mode .media-tab {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .share-option {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .tts-controls {
+            background: linear-gradient(135deg, #4c1d95, #5b21b6);
+        }
+        
+        body.dark-mode .back-button {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .back-button:hover {
+            background: #475569;
+        }
+
+        @keyframes bodyFadeIn {
+            to { opacity: 1; }
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #3b82f6;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .logo-area:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: #3b82f6;
+            filter: drop-shadow(0 0 8px rgba(59,130,246,0.5));
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 2px rgba(59,130,246,0.5)); }
+            50% { filter: drop-shadow(0 0 12px rgba(59,130,246,0.9)); }
+            100% { filter: drop-shadow(0 0 2px rgba(59,130,246,0.5)); }
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, #b0d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-actions a, .header-actions button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .header-actions a:hover, .header-actions button:hover {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(59,130,246,0.5);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .user-avatar:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .weather-widget {
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .weather-widget:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .dark-mode-toggle {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dark-mode-toggle:hover {
+            background: #3b82f6;
+            transform: rotate(15deg);
+        }
+
+        .main-nav {
+            background: white;
+            padding: 0.5rem 2rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.85);
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.3s;
+        }
+        
+        body.dark-mode .main-nav {
+            background: rgba(30,41,59,0.85);
+            border-bottom-color: #334155;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            padding: 0.8rem 0;
+            display: inline-block;
+            position: relative;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        
+        body.dark-mode .nav-links a {
+            color: #cbd5e1;
+        }
+        
+        body.dark-mode .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: #3b82f6;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .nav-links a:hover {
+            color: #1e293b;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #2563eb;
+        }
+        .nav-links a.active::after {
+            width: 100%;
+            background: #2563eb;
+        }
+        
+        body.dark-mode .nav-links a.active {
+            color: #60a5fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #dbeafe, #eff6ff);
+            border-radius: 32px;
+            padding: 2.5rem 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 30px -10px rgba(0,67,156,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s;
+            animation: floatBanner 4s infinite ease-in-out;
+        }
+        
+        body.dark-mode .welcome-banner {
+            background: linear-gradient(120deg, #1e293b, #0f172a);
+            border-color: #334155;
+        }
+        
+        body.dark-mode .welcome-text h2 {
+            background: linear-gradient(135deg, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        body.dark-mode .welcome-text p {
+            color: #94a3b8;
+        }
+        
+        @keyframes floatBanner {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-6px); box-shadow: 0 25px 35px -8px rgba(0,67,156,0.2); }
+            100% { transform: translateY(0); }
+        }
+
+        .welcome-text h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .welcome-text p {
+            color: #334155;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        .welcome-btn {
+            background: #1e293b;
+            border: none;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 18px #1e293b40;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .welcome-btn:hover {
+            background: #2563eb;
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 25px #2563eb70;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+            border-left: 10px solid #3b82f6;
+            padding-left: 1.2rem;
+            background: linear-gradient(to right, #1e1e2f, transparent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #475569;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.15, 0.75, 0.45, 1);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-14px) scale(1.02);
+            box-shadow: 0 30px 45px -15px #1e293b80;
+            border-color: #3b82f6;
+        }
+
+        .card-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.7s;
+        }
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #3b82f6;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 5px 10px #00000020;
+        }
+
+        .card-content {
+            padding: 1.8rem 1.5rem 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            line-height: 1.3;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 15px;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .card-meta i {
+            color: #3b82f6;
+            width: 16px;
+        }
+
+        .card-excerpt {
+            color: #475569;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-detail-page, .profile-page, .admin-panel {
+            display: none;
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInScale 0.4s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+        }
+        .share-modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: slideIn 0.3s ease;
+        }
+        .share-modal-content h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .share-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+        .share-option {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .share-option:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .share-link-input {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 10px;
+        }
+        .share-link-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        .share-link-input button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .tts-controls {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .tts-controls button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tts-controls button:hover {
+            background: white;
+            color: #667eea;
+        }
+        .tts-controls select, .tts-controls input {
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: none;
+            outline: none;
+        }
+        .tts-status {
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .media-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .media-tab {
+            padding: 10px 20px;
+            background: #f1f5f9;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .media-tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .media-tab:hover:not(.active) {
+            background: #e2e8f0;
+        }
+        .media-content {
+            display: none;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 24px;
+            margin: 15px 0;
+        }
+        .media-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+        }
+        .gallery-slider {
+            position: relative;
+        }
+        .gallery-slider .swiper {
+            border-radius: 24px;
+            height: 400px;
+        }
+        .gallery-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .audio-player {
+            width: 100%;
+            background: #e2e8f0;
+            border-radius: 60px;
+            padding: 15px 20px;
+        }
+        .audio-player audio {
+            width: 100%;
+            outline: none;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .profile-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-info p {
+            color: #64748b;
+            margin-bottom: 0.3rem;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .profile-stat {
+            background: #f1f5f9;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .profile-stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .profile-stat h3 {
+            font-size: 1.5rem;
+            color: #3b82f6;
+        }
+        
+        .profile-form {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-top: 1rem;
+        }
+        
+        .profile-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .profile-form input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        
+        .profile-form button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 1rem;
+            transition: all 0.3s;
+        }
+        .profile-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+        }
+        
+        .profile-form .danger-btn {
+            background: #ef4444;
+        }
+        .profile-form .danger-btn:hover {
+            background: #dc2626;
+        }
+
+        .city-selector {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 24px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .city-selector select {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .city-map {
+            height: 300px;
+            border-radius: 24px;
+            margin-top: 1rem;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .telegram-bot-card {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .telegram-bot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .telegram-bot-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .telegram-bot-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-badge {
+            background: #ef4444;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .admin-panel h2 {
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            border-left: 5px solid #ef4444;
+            padding-left: 1rem;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .admin-stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .admin-stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-form {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+        .admin-form:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .admin-form input, .admin-form select, .admin-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .admin-form input:focus, .admin-form select:focus, .admin-form textarea:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        
+        .admin-form button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .admin-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+        }
+        
+        .admin-news-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .admin-news-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s;
+        }
+        .admin-news-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .admin-news-item button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+        .admin-news-item button:hover {
+            transform: scale(1.05);
+        }
+        
+        .admin-news-item .edit-btn {
+            background: #f59e0b;
+        }
+
+        .back-button {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #e2e8f0;
+            transform: translateX(-5px);
+        }
+
+        .contact-main {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .contact-header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+        }
+        
+        .contact-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .contact-info-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem;
+            color: white;
+        }
+        
+        .contact-info-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .contact-info-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .contact-detail:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(10px);
+        }
+        
+        .contact-detail i {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+        
+        .contact-detail h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contact-detail p {
+            opacity: 0.9;
+        }
+        
+        .work-hours {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+        }
+        
+        .work-hours h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-5px) rotate(360deg);
+        }
+        
+        .contact-form-section {
+            padding: 3rem;
+            background: white;
+        }
+        
+        .contact-form-section h3 {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .submit-contact {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+        }
+        
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        .newsletter {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border-radius: 48px;
+            padding: 3rem 4rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4rem 0 2rem;
+            transition: all 0.3s;
+        }
+        .newsletter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 5px;
+            border-radius: 60px;
+        }
+        .newsletter-form input {
+            border: none;
+            padding: 0 20px;
+            font-size: 1rem;
+            min-width: 260px;
+            outline: none;
+            border-radius: 60px;
+        }
+        .newsletter-form button {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .newsletter-form button:hover {
+            background: #2563eb;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 3rem 2rem 2rem;
+            border-radius: 40px 40px 0 0;
+            margin-top: 3rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 48px;
+            padding: 2rem;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .modal-close:hover {
+            transform: rotate(90deg);
+            color: #ef4444;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .auth-tab {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .auth-tab:hover {
+            color: #3b82f6;
+        }
+
+        .auth-tab.active {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        .auth-form input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        .auth-form button {
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .auth-form button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            padding: 10px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        body.dark-mode .message.success {
+            background-color: #065f46;
+            color: #a7f3d0;
+        }
+        
+        body.dark-mode .message.error {
+            background-color: #991b1b;
+            color: #fecaca;
+        }
+
+        .search-bar {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .search-bar input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        .search-bar i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            z-index: 1001;
+            transition: width 0.1s;
+        }
+        
+        .hero-slider {
+            margin-bottom: 3rem;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        
+        .swiper-slide {
+            position: relative;
+            height: 450px;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .swiper-slide:hover img {
+            transform: scale(1.1);
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 2rem;
+            color: white;
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+        .swiper-slide:hover .slide-content {
+            transform: translateY(-10px);
+        }
+        
+        .slide-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .slide-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .share-buttons-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .share-btn {
+            background: #10b981;
+            color: white;
+        }
+        .share-btn:hover {
+            background: #059669;
+        }
+        
+        .like-btn {
+            background: #ef4444;
+            color: white;
+        }
+        .like-btn:hover {
+            background: #dc2626;
+        }
+        
+        .like-btn.liked {
+            background: #dc2626;
+        }
+        
+        .pdf-btn {
+            background: #f59e0b;
+            color: white;
+        }
+        .pdf-btn:hover {
+            background: #d97706;
+        }
+        
+        .favorite-tag {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: #f59e0b;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .load-more {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .load-more:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+        }
+        
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-info-section, .contact-form-section {
+                padding: 2rem;
+            }
+            .swiper-slide { height: 300px; }
+            .slide-content h3 { font-size: 1.2rem; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .newsletter { padding: 2rem; text-align: center; gap: 1rem; justify-content: center; }
+            .tts-controls { flex-direction: column; align-items: stretch; }
+            .share-buttons-grid { grid-template-columns: repeat(2, 1fr); }
+            .header-actions { gap: 10px; }
+            .weather-widget span:first-of-type { display: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+    
+    <header class="top-header">
+        <div class="logo-area" id="logoHome">
+            <i class="fas fa-newspaper logo-icon"></i>
+            <div class="logo-text">
+                <h1>QazPortal</h1>
+                <p>2026 жаңалықтар ағыны </p>
+            </div>
+        </div>
+        <div class="header-actions" id="headerActions">
+            <!-- Бұл жер динамикалық түрде толтырылады -->
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-links">
+            <li><a data-page="home" class="active"><i class="fas fa-home"></i> Басты</a></li>
+            <li><a data-page="news"><i class="fas fa-bolt"></i> Жаңалықтар</a></li>
+            <li><a data-page="favorites"><i class="fas fa-heart"></i> Таңдаулылар</a></li>
+            <li><a data-page="contact"><i class="fas fa-envelope"></i> Байланыс</a></li>
+            <li id="adminNavBtn" style="display: none;"><a data-page="admin"><i class="fas fa-user-shield"></i> Админ Панель</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div id="messageBox" class="message"></div>
+        
+        <!-- Telegram Bot карточкасы -->
+        <div class="telegram-bot-card" id="telegramBotCard" data-aos="fade-up">
+            <i class="fab fa-telegram"></i>
+            <h3> Telegram ботқа қосылыңыз!</h3> 
+            <p>Соңғы жаңалықтарды Telegram арқылы алыңыз. Ботқа жазылып, жаңалықтарды бірінші болып оқыңыз!</p>
+            <div style="margin-top: 15px;">
+                <button id="openTelegramBot" style="background: white; color: #2c3e50; border: none; padding: 10px 30px; border-radius: 40px; font-weight: bold; cursor: pointer;">
+                    <i class="fab fa-telegram"></i> Ботқа өту
+                </button>
+            </div>
+        </div>
+        
+        <div id="homeContent">
+            <div class="hero-slider">
+                <div class="swiper heroSwiper">
+                    <div class="swiper-wrapper" id="heroSlider"></div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+
+            <div class="welcome-banner" data-aos="fade-up">
+                <div class="welcome-text">
+                    <h2 id="welcomeMessage">Құрметті оқырман!</h2>
+                    <p>2026 жылғы ең өзекті жаңалықтар, эксклюзивті талдаулар және жедел ақпарат.</p>
+                </div>
+                <button class="welcome-btn" id="exploreBtn">
+                    <span>Зерттеу</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="search-bar" data-aos="fade-up" data-aos-delay="100">
+                <input type="text" id="searchInput" placeholder="Жаңалықтардан іздеу...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="filter-buttons" id="filterButtons" data-aos="fade-up" data-aos-delay="150"></div>
+
+            <h2 class="section-title" data-aos="fade-right"><i class="fas fa-fire-flame-curved"></i> 2026 Жаңалықтары</h2>
+            <div class="news-grid" id="newsGrid"></div>
+            
+            <div class="next-news" id="loadMoreSection" style="display: none;">
+                <button class="load-more" id="loadMoreBtn"><i class="fas fa-plus"></i> Көбірек көрсету</button>
+            </div>
+        </div>
+
+        <div id="profilePage" class="profile-page">
+            <button class="back-button" id="backFromProfile"><i class="fas fa-arrow-left"></i> Артқа</button>
+            <div id="profileContent"></div>
+        </div>
+
+        <div id="adminPanel" class="admin-panel">
+            <button class="back-button" id="backFromAdmin"><i class="fas fa-arrow-left"></i> Артқа</button>
+            <h2><i class="fas fa-user-shield"></i> Админ Панель <span class="admin-badge">Админ режимі</span></h2>
+            <div class="admin-stats" id="adminStats">
+                <div class="admin-stat-card"><h3 id="adminNewsCount">0</h3><p>Жаңалықтар</p></div>
+                <div class="admin-stat-card"><h3 id="adminUsersCount">0</h3><p>Пайдаланушылар</p></div>
+                <div class="admin-stat-card"><h3 id="adminCommentsCount">0</h3><p>Пікірлер</p></div>
+                <div class="admin-stat-card"><h3 id="adminSubsCount">0</h3><p>Жазылушылар</p></div>
+            </div>
+            <div class="admin-form">
+                <h3><i class="fas fa-plus-circle"></i> Жаңа жаңалық қосу</h3>
+                <input type="text" id="newNewsTitle" placeholder="Жаңалық тақырыбы">
+                <select id="newNewsCategory">
+                    <option value="Саясат">Саясат</option>
+                    <option value="Экономика">Экономика</option>
+                    <option value="Технология">Технология</option>
+                    <option value="Спорт">Спорт</option>
+                    <option value="Мәдениет">Мәдениет</option>
+                    <option value="Ғылым">Ғылым</option>
+                    <option value="Экология">Экология</option>
+                </select>
+                <input type="text" id="newNewsAuthor" placeholder="Автор аты">
+                <textarea id="newNewsFullText" rows="4" placeholder="Толық мәтін..."></textarea>
+                <input type="text" id="newNewsImg" placeholder="Сурет URL">
+                <input type="text" id="newNewsVideo" placeholder="YouTube видео URL (қосымша)">
+                <button id="addNewsBtn"><i class="fas fa-save"></i> Жаңалық қосу</button>
+            </div>
+            <div class="admin-form">
+                <h3><i class="fas fa-edit"></i> Жаңалықтарды басқару</h3>
+                <div class="admin-news-list" id="adminNewsList"></div>
+            </div>
+            <div class="admin-form">
+                <h3><i class="fas fa-chart-line"></i> Статистика</h3>
+                <canvas id="statsChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+
+        <div id="newsDetailPage" class="news-detail-page">
+            <button class="back-button" id="backToHome"><i class="fas fa-arrow-left"></i> Артқа</button>
+            <div id="newsDetailContent"></div>
+        </div>
+        
+        <div id="favoritesSection" style="display: none;">
+            <button class="back-button" id="backFromFavorites"><i class="fas fa-arrow-left"></i> Артқа</button>
+            <h2 class="section-title"><i class="fas fa-heart"></i> Таңдаулы жаңалықтар</h2>
+            <div id="favoritesGrid" class="news-grid" style="margin-top: 2rem;"></div>
+        </div>
+
+        <div id="contactSection" style="display: none;">
+            <button class="back-button" id="backFromContact"><i class="fas fa-arrow-left"></i> Артқа</button>
+            <div class="contact-main">
+                <div class="contact-header" data-aos="fade-down">
+                    <h2><i class="fas fa-headset"></i> Бізбен байланысыңыз</h2>
+                    <p>Сұрақтарыңыз, ұсыныстарыңыз бен пікірлеріңізді бізге жолдаңыз</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info-section" data-aos="fade-right">
+                        <h3><i class="fas fa-address-card"></i> Байланыс мәліметтері</h3>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div><h4>Мекен-жайымыз</h4><p>Астана қаласы, Есіл ауданы,<br>Мәңгілік ел даңғылы, 55</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <div><h4>Телефон</h4><p>+7 (771) 569-15-43</p><p>+7 (771) 569-15-43 (WhatsApp)</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div><h4>Email</h4><p>info@qazportal.kz</p><p>support@qazportal.kz</p></div>
+                        </div>
+                        <div class="work-hours">
+                            <h4><i class="fas fa-clock"></i> Жұмыс уақыты</h4>
+                            <p>Дүйсенбі - Жұма: 09:00 - 18:00</p>
+                            <p>Сенбі: 10:00 - 15:00</p>
+                            <p>Жексенбі: Демалыс</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form-section" data-aos="fade-left">
+                        <h3><i class="fas fa-paper-plane"></i> Хабарлама жіберу</h3>
+                        <div class="form-group"><input type="text" id="contactName" placeholder="Аты-жөніңіз *"></div>
+                        <div class="form-group"><input type="email" id="contactEmail" placeholder="Email мекенжайыңыз *"></div>
+                        <div class="form-group"><input type="text" id="contactSubject" placeholder="Хабарлама тақырыбы"></div>
+                        <div class="form-group"><textarea id="contactMessage" rows="5" placeholder="Хабарламаңыз *"></textarea></div>
+                        <button class="submit-contact" id="sendContactBtn"><i class="fas fa-paper-plane"></i> Хабарлама жіберу</button>
+                    </div>
+                </div>
+                <div class="map-container" data-aos="fade-up">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2506.361974712802!2d71.4381132768416!3d51.09074057172432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x424585f3c1d1c4b5%3A0x2c8c5b1c5c8b5c8b!2z0JDQu9GC0YvQvdC0LCDQkNGB0YLQsNC90LAgMDIwMDAw!5e0!3m2!1sru!2skz!4v1700000000000!5m2!1sru!2skz" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter" data-aos="fade-up">
+            <div><h3>Жаңалықтарға жазылыңыз</h3><p>Ең маңызды оқиғалардан хабардар болыңыз</p></div>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Email мекенжайыңыз" id="subEmail">
+                <button id="subscribeBtn"><i class="fas fa-paper-plane"></i> Жазылу</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Бөлісу модальды терезесі -->
+    <div id="shareModal" class="share-modal">
+        <div class="share-modal-content">
+            <span class="modal-close" id="closeShareModal">&times;</span>
+            <h3><i class="fas fa-share-alt"></i> Жаңалықты бөлісу</h3>
+            <div class="share-buttons-grid" id="shareButtonsGrid"></div>
+            <div class="share-link-input">
+                <input type="text" id="shareLinkInput" readonly>
+                <button id="copyLinkBtn"><i class="fas fa-copy"></i> Көшіру</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Қала таңдау модальды терезесі -->
+    <div id="cityModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeCityModal">&times;</span>
+            <h2><i class="fas fa-city"></i> Қалаңызды таңдаңыз</h2>
+            <p>Сіздің орналасқан қалаңызды таңдаңыз</p>
+            <div class="city-selector" style="margin-top: 20px;">
+                <select id="userCitySelect" style="width: 100%; padding: 12px; border-radius: 40px; border: 2px solid #e2e8f0;">
+                    <option value="astana">Астана</option>
+                    <option value="almaty">Алматы</option>
+                    <option value="shymkent">Шымкент</option>
+                    <option value="karaganda">Қарағанды</option>
+                    <option value="aktobe">Ақтөбе</option>
+                    <option value="pavlodar">Павлодар</option>
+                    <option value="oral">Орал</option>
+                    <option value="kostanay">Қостанай</option>
+                </select>
+                <button id="saveCityBtn" style="margin-top: 15px; background: #3b82f6; color: white; border: none; padding: 12px 24px; border-radius: 40px; width: 100%; cursor: pointer;">Сақтау</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeAuthModal">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Кіру</div>
+                <div class="auth-tab" data-tab="register">Тіркелу</div>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <input type="text" id="loginUsername" placeholder="Пайдаланушы аты">
+                <input type="password" id="loginPassword" placeholder="Құпия сөз">
+                <button id="doLoginBtn">Кіру</button>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <input type="text" id="regName" placeholder="Аты-жөні">
+                <input type="text" id="regUsername" placeholder="Пайдаланушы аты">
+                <input type="email" id="regEmail" placeholder="Email">
+                <input type="password" id="regPassword" placeholder="Құпия сөз">
+                <input type="password" id="regConfirmPassword" placeholder="Құпия сөзді қайталаңыз">
+                <button id="doRegisterBtn">Тіркелу</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content"><div><h3>QazPortal</h3><p>Сенімді ақпарат көзі | 2026</p></div></div>
+        <p style="text-align: center;">© 2026 QazPortal. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 100 });
+        
+        // Қалалар координаттары (карта үшін)
+        const cityCoordinates = {
+            astana: { lat: 51.1694, lng: 71.4491, name: 'Астана' },
+            almaty: { lat: 43.2567, lng: 76.9286, name: 'Алматы' },
+            shymkent: { lat: 42.3417, lng: 69.5901, name: 'Шымкент' },
+            karaganda: { lat: 49.8028, lng: 73.1028, name: 'Қарағанды' },
+            aktobe: { lat: 50.2833, lng: 57.1667, name: 'Ақтөбе' },
+            pavlodar: { lat: 52.3, lng: 76.95, name: 'Павлодар' },
+            oral: { lat: 51.2333, lng: 51.3667, name: 'Орал' },
+            kostanay: { lat: 53.2167, lng: 63.6333, name: 'Қостанай' }
+        };
+        
+        // Telegram Bot деректері
+        const TELEGRAM_BOT_TOKEN = "7803829379:AAHNmDqdK-hxXxHLgF4nO6MnXUQy_PPV7-c"; // Бұл демо токен, нақты ботқа ауыстырыңыз
+        const TELEGRAM_BOT_URL = `https://t.me/QazPortalNewsBot`; // Боттың сілтемесі
+        
+        // 2026 ЖЫЛҒА АРНАЛҒАН ЖАҢА ЖАҢАЛЫҚТАР
+        let newsData = [
+            { 
+                id: 1, 
+                category: 'Саясат', 
+                title: 'Қазақстан мен Түркия стратегиялық серіктестікті нығайтты: 2026-2030 жылдарға арналған ірі жобалар келісілді', 
+                date: '01.04.2026', 
+                author: 'Әділ Бектасов', 
+                views: 25480, 
+                img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&auto=format', 
+                likes: 1845, 
+                fullText: 'Астанада өткен екіжақты кездесуде Қазақстан Президенті Қасым-Жомарт Тоқаев пен Түркия Президенті Режеп Тайып Ердоған 2026-2030 жылдарға арналған стратегиялық ынтымақтастық бағдарламасына қол қойды. Бұл құжат аясында 15 ірі инвестициялық жоба іске асырылады. Жобалардың жалпы құны 7,5 миллиард долларды құрайды. Соның ішінде ауыл шаруашылығы, өнеркәсіп, логистика және туризм салалары қамтылған. Тараптар сондай-ақ визалық режимді жеңілдету және студенттер алмасу бағдарламасын кеңейту туралы келісімге келді. Бұл келісім екі ел арасындағы тауар айналымын 15 миллиард долларға жеткізуге мүмкіндік береді.', 
+                videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ', 
+                gallery: ['https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800', 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800', 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800'] 
+            },
+            { 
+                id: 2, 
+                category: 'Экономика', 
+                title: 'Теңге бағамы тұрақтанды: Ұлттық банк жаңа валюталық интервенцияларды бастады', 
+                date: '31.03.2026', 
+                author: 'Ләззат Мұхамеджанова', 
+                views: 18790, 
+                img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&auto=format', 
+                likes: 978, 
+                fullText: 'Қазақстан Ұлттық банкінің мәліметінше, наурыз айында теңге бағамы 5,2%-ға нығайды. Ұлттық банк төрағасы Тимур Сүлейменовтің айтуынша, бұған мұнай бағасының өсуі, шикізат нарығындағы тұрақтылық және валюталық интервенциялар әсер етті. Алдағы айларда теңге бағамы 465-475 теңге аралығында сақталады деп күтілуде. Сонымен қатар, Ұлттық банк инфляцияны 6-8% деңгейінде ұстап тұруды жоспарлап отыр. Экономикалық өсім 4,2% құрап, бұл былтырғы көрсеткіштен 0,8%-ға жоғары. Сарапшылар бұл динамика жыл соңына дейін сақталады деп болжауда.', 
+                videoUrl: '', 
+                gallery: ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800'] 
+            },
+            { 
+                id: 3, 
+                category: 'Технология', 
+                title: 'Қазақстандық AI стартап әлемдік нарыққа шықты: Жасанды интеллект денсаулық сақтауда төңкеріс жасайды', 
+                date: '30.03.2026', 
+                author: 'Арман Қайырбеков', 
+                views: 35670, 
+                img: 'https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=800&auto=format', 
+                likes: 2423, 
+                fullText: 'Astana Hub резидені NeuralMed компаниясы онкологиялық ауруларды 98% дәлдікпен анықтайтын жасанды интеллект жүйесін әзірледі. Жобаға әлемдік венчурлық қорлар 50 миллион доллар инвестиция салды. Жүйе қазірдің өзінде Қазақстанның 15 клиникасында сынақтан өткізілуде. NeuralMed басшысының айтуынша, бұл технология емдеу процесін 70% жеделдетіп, дәрігерлерге дәл диагноз қоюға көмектеседі. Компания жақын арада АҚШ, Ұлыбритания және Германия нарықтарына шығуды жоспарлап отыр. Бұл қазақстандық IT секторы үшін үлкен жетістік.', 
+                videoUrl: 'https://www.youtube.com/embed/0vxCFIGCqnI', 
+                gallery: ['https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=800', 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800'] 
+            },
+            { 
+                id: 4, 
+                category: 'Спорт', 
+                title: 'Қазақстан құрамасы футболдан 2026 әлем чемпионатына жолдама алды: Тарихи жетістік!', 
+                date: '29.03.2026', 
+                author: 'Ербол Серікбаев', 
+                views: 53450, 
+                img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&auto=format', 
+                likes: 4567, 
+                fullText: 'Қазақстан ұлттық құрамасы футболдан 2026 жылы АҚШ, Канада және Мексикада өтетін әлем чемпионатына жолдама алды. Шешуші ойында қазақстандық футболшылар Грекия құрамасын 2:1 есебімен жеңді. Бұл - Қазақстан футбол тарихындағы ең үлкен жетістік. Бапкер Станимир Стоиловтың жетекшілігімен команда топта 8 жеңіс, 2 тең ойын көрсетті. Еліміздегі футбол жанкүйерлері жеңісті астаналық "Астана Аренада" үлкен мерекелік шерумен атап өтті. Президент Тоқаев футболшыларды құттықтап, әр ойыншыға пәтер сыйға тартатынын мәлімдеді.', 
+                videoUrl: 'https://www.youtube.com/embed/3JZ_D3ELwOQ', 
+                gallery: ['https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800', 'https://images.unsplash.com/photo-1522778119026-d364f97ff42d?w=800', 'https://images.unsplash.com/photo-1459865264687-595d652de67e?w=800'] 
+            },
+            { 
+                id: 5, 
+                category: 'Мәдениет', 
+                title: 'Түркі академиясының 15 жылдығы: Түркі әлемінің мәдени мұрасы ЮНЕСКО тізіміне енді', 
+                date: '28.03.2026', 
+                author: 'Айгүл Төлегенова', 
+                views: 28920, 
+                img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&auto=format', 
+                likes: 1678, 
+                fullText: 'Түркі академиясының құрылғанына 15 жыл толуына орай Астанада халықаралық форум өтті. Форум аясында "Қорқыт ата мұрасы", "Манас эпосы" және "Түркі халықтарының күй өнері" ЮНЕСКО-ның адамзаттың материалдық емес мәдени мұрасы тізіміне енгізілді. Сондай-ақ, Түркі мемлекеттері ұйымына мүше елдер арасында мәдени алмасу бағдарламасы кеңейтілді. Жыл соңына дейін Стамбулда "Ұлы дала өнері" атты көрме, Алматыда түркі кинофестивалі өтеді. Бұл бастамалар түркі халықтарының рухани байланысын нығайта түспек.', 
+                videoUrl: 'https://www.youtube.com/embed/3JZ_D3ELwOQ', 
+                gallery: ['https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800', 'https://images.unsplash.com/photo-1541532481872-f2b6ec9cc1bc?w=800', 'https://images.unsplash.com/photo-1523549074561-99e2912f73a1?w=800'] 
+            },
+            { 
+                id: 6, 
+                category: 'Ғылым', 
+                title: 'Қазақстандық ғалымдар Марсқа ұшу жобасына қатысады: Халықаралық ғарыш консорциумы құрылды', 
+                date: '27.03.2026', 
+                author: 'Марат Жұмабеков', 
+                views: 42310, 
+                img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&auto=format', 
+                likes: 2890, 
+                fullText: 'Назарбаев университетінің ғалымдары халықаралық Mars-2030 жобасына қатысады. Жоба аясында Қазақстандық ғарыш саласының мамандары Марсқа ұшу үшін қажетті биомедициналық зерттеулер жүргізеді. Халықаралық ғарыш консорциумына Қазақстан, АҚШ, Ресей, Қытай және БАӘ кірді. Қазақстан тарапынан жобаға 200 миллион доллар инвестиция салынды. Ұшу 2030 жылы жоспарланған. Бұл - қазақстандық ғылым үшін тарихи оқиға.', 
+                videoUrl: 'https://www.youtube.com/embed/0vxCFIGCqnI', 
+                gallery: ['https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800'] 
+            },
+            { 
+                id: 7, 
+                category: 'Экология', 
+                title: 'Каспий теңізіндегі экологиялық жағдай жақсарды: Бекіре балықтарының саны 3 есе өсті', 
+                date: '26.03.2026', 
+                author: 'Сәуле Әбдірахманова', 
+                views: 18760, 
+                img: 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800&auto=format', 
+                likes: 1345, 
+                fullText: 'Экология және табиғи ресурстар министрлігінің мәліметінше, Каспий теңізіндегі экологиялық жағдай соңғы 5 жылда айтарлықтай жақсарды. Бекіре тұқымдас балықтардың саны 3 есеге артты. Бұл - "Жасыл Қазақстан" бағдарламасы аясында жүргізілген жұмыстардың нәтижесі. Министрлік өнеркәсіптік кәсіпорындардың қалдықтарын тазарту жүйесін жаңартты. Сондай-ақ, Каспий теңізінің жағалауында 5 жаңа қорық ашылды. Алдағы 3 жылда теңіз суының тазалығын бақылайтын 10 жаңа станция орнатылады.', 
+                videoUrl: '', 
+                gallery: ['https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=800', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'] 
+            },
+            { 
+                id: 8, 
+                category: 'Технология', 
+                title: '5G желісі еліміздің барлық облыс орталықтарында іске қосылды: Жылдамдық 2 Гбит/с-қа жетті', 
+                date: '25.03.2026', 
+                author: 'Данияр Мұқанов', 
+                views: 29650, 
+                img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format', 
+                likes: 2156, 
+                fullText: 'Цифрлық даму министрлігі 5G желісінің еліміздің барлық облыс орталықтарында іске қосылғанын хабарлады. Желінің орташа жылдамдығы 1.5-2 Гбит/с құрайды. Бұл - Орталық Азиядағы ең жылдам интернет. Жобаға "Қазақтелеком", "Beeline", "Kcell" және "Tele2" компаниялары 1,2 триллион теңге инвестиция салды. 5G желісі арқылы қашықтықтан медициналық көмек көрсету, роботтандырылған өндіріс және ақылды қала технологиялары дамитын болады.', 
+                videoUrl: 'https://www.youtube.com/embed/0vxCFIGCqnI', 
+                gallery: ['https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800', 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800'] 
+            }
+        ];
+        
+        let nextNewsId = 9;
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        let savedArticles = JSON.parse(localStorage.getItem('savedArticles') || '[]');
+        let newsComments = JSON.parse(localStorage.getItem('newsComments') || '{}');
+        let subscribers = JSON.parse(localStorage.getItem('subscribers') || '[]');
+        let categories = ['Саясат', 'Экономика', 'Технология', 'Спорт', 'Мәдениет', 'Ғылым', 'Экология'];
+        let newsLikes = JSON.parse(localStorage.getItem('newsLikes') || '{}');
+        
+        // Пайдаланушының қаласы
+        let userCity = localStorage.getItem('userCity') || null;
+        let userCityMap = null;
+        
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentPage = 'home';
+        let visibleNewsCount = 12;
+        let swiper = null;
+        let statsChart = null;
+        let currentTTS = null;
+        let isPlaying = false;
+        
+        // Ауа райы деректері
+        const weatherData = {
+            astana: { temp: 12, condition: 'Ашық', icon: 'fa-sun', description: 'Күн ашық, жел 3 м/с' },
+            almaty: { temp: 18, condition: 'Жаңбырлы', icon: 'fa-cloud-rain', description: 'Жаңбыр, жел 5 м/с' },
+            shymkent: { temp: 22, condition: 'Бұлтты', icon: 'fa-cloud', description: 'Бұлтты, жел 2 м/с' },
+            karaganda: { temp: 10, condition: 'Ашық', icon: 'fa-sun', description: 'Күн ашық, жел 4 м/с' },
+            aktobe: { temp: 8, condition: 'Бұлтты', icon: 'fa-cloud', description: 'Бұлтты, жел 3 м/с' },
+            pavlodar: { temp: 11, condition: 'Ашық', icon: 'fa-sun', description: 'Күн ашық' },
+            oral: { temp: 9, condition: 'Жаңбырлы', icon: 'fa-cloud-rain', description: 'Жаңбыр, жел 4 м/с' },
+            kostanay: { temp: 7, condition: 'Бұлтты', icon: 'fa-cloud', description: 'Бұлтты' }
+        };
+        let currentCity = userCity || 'astana';
+        
+        function updateWeather() {
+            const weather = weatherData[currentCity] || weatherData.astana;
+            const weatherWidget = document.querySelector('.weather-widget');
+            if (weatherWidget) {
+                const cityNames = { astana: 'Астана', almaty: 'Алматы', shymkent: 'Шымкент', karaganda: 'Қарағанды', aktobe: 'Ақтөбе', pavlodar: 'Павлодар', oral: 'Орал', kostanay: 'Қостанай' };
+                weatherWidget.innerHTML = `<i class="fas ${weather.icon}"></i><span>${cityNames[currentCity] || currentCity}</span><span>${weather.temp}°C</span><i class="fas fa-chevron-down" style="font-size: 12px;"></i>`;
+            }
+        }
+        
+        function changeCity() {
+            document.getElementById('cityModal').style.display = 'flex';
+        }
+        
+        function saveUserCity() {
+            const citySelect = document.getElementById('userCitySelect');
+            const selectedCity = citySelect.value;
+            userCity = selectedCity;
+            currentCity = selectedCity;
+            localStorage.setItem('userCity', userCity);
+            updateWeather();
+            document.getElementById('cityModal').style.display = 'none';
+            showMessage(`${cityCoordinates[selectedCity].name} қаласы таңдалды!`, true);
+            
+            // Профильде картаны жаңарту
+            if (currentPage === 'profile') {
+                initCityMap();
+            }
+        }
+        
+        function initCityMap() {
+            const mapContainer = document.getElementById('userCityMap');
+            if (!mapContainer) return;
+            
+            const coords = cityCoordinates[currentCity];
+            if (userCityMap) {
+                userCityMap.remove();
+            }
+            userCityMap = L.map('userCityMap').setView([coords.lat, coords.lng], 10);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(userCityMap);
+            L.marker([coords.lat, coords.lng]).addTo(userCityMap)
+                .bindPopup(`<b>${coords.name}</b><br>Сіздің қалаңыз`)
+                .openPopup();
+        }
+        
+        function checkAndAskCity() {
+            if (!userCity) {
+                setTimeout(() => {
+                    document.getElementById('cityModal').style.display = 'flex';
+                }, 1000);
+            }
+        }
+        
+        function openTelegramBot() {
+            window.open(TELEGRAM_BOT_URL, '_blank');
+            showMessage('Telegram ботқа өтіңіз! Ботта жаңалықтарды оқып, жазыла аласыз.', true);
+        }
+        
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            const icon = document.querySelector('#darkModeToggle i');
+            if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+        
+        function isAdmin() { return currentUser && currentUser.username === 'admin'; }
+        
+        function showMessage(text, isSuccess = true) {
+            const msgBox = document.getElementById('messageBox');
+            msgBox.textContent = text;
+            msgBox.className = `message ${isSuccess ? 'success' : 'error'}`;
+            msgBox.style.display = 'block';
+            setTimeout(() => msgBox.style.display = 'none', 4000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+        
+        function updateUIForUser() {
+            const headerActions = document.getElementById('headerActions');
+            const welcomeMsg = document.getElementById('welcomeMessage');
+            const adminNavBtn = document.getElementById('adminNavBtn');
+            
+            if (currentUser) {
+                headerActions.innerHTML = `
+                    <div class="weather-widget" onclick="changeCity()">
+                        <i class="fas fa-sun"></i>
+                        <span>${cityCoordinates[currentCity]?.name || 'Астана'}</span>
+                        <span>${weatherData[currentCity]?.temp || 12}°C</span>
+                        <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                    </div>
+                    <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                    <div class="user-avatar" id="profileAvatar">${currentUser.name.charAt(0).toUpperCase()}</div>
+                    <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Шығу</button>
+                `;
+                welcomeMsg.innerHTML = `Қош келдіңіз, ${currentUser.name}! ${cityCoordinates[currentCity]?.name || 'Астана'} қаласының соңғы жаңалықтары сізді күтеді.`;
+                document.getElementById('profileAvatar')?.addEventListener('click', showProfilePage);
+                document.getElementById('logoutBtn')?.addEventListener('click', logout);
+                if (isAdmin()) {
+                    adminNavBtn.style.display = 'block';
+                    adminNavBtn.querySelector('a').onclick = (e) => { e.preventDefault(); showAdminPanel(); };
+                } else {
+                    adminNavBtn.style.display = 'none';
+                }
+            } else {
+                headerActions.innerHTML = `
+                    <div class="weather-widget" onclick="changeCity()">
+                        <i class="fas fa-sun"></i>
+                        <span>${cityCoordinates[currentCity]?.name || 'Астана'}</span>
+                        <span>${weatherData[currentCity]?.temp || 12}°C</span>
+                        <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                    </div>
+                    <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                    <button id="loginBtn"><i class="fas fa-user"></i> Кіру</button>
+                    <button id="registerBtn"><i class="fas fa-pen-to-square"></i> Тіркелу</button>
+                `;
+                welcomeMsg.innerHTML = `Құрметті оқырман! ${cityCoordinates[currentCity]?.name || 'Астана'} қаласының 2026 жылғы ең өзекті жаңалықтары.`;
+                adminNavBtn.style.display = 'none';
+                document.getElementById('loginBtn')?.addEventListener('click', () => openAuthModal('login'));
+                document.getElementById('registerBtn')?.addEventListener('click', () => openAuthModal('register'));
+            }
+            
+            document.getElementById('darkModeToggle')?.addEventListener('click', toggleDarkMode);
+            updateWeather();
+            
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                const icon = document.querySelector('#darkModeToggle i');
+                if (icon) icon.className = 'fas fa-sun';
+            }
+        }
+        
+        // ... (қалған функциялар бұрынғысымен бірдей, кеңістік үшін қысқартылды)
+        // Функциялардың толық нұсқасы келесі бөлімде жалғасады
+        
+        // Барлық қалған функциялар (toggleLike, openShareModal, speakNews, renderNewsGrid, etc.)
+        // Олар бұрынғы күйінде қалады, тек кеңістік үшін қысқартылған нұсқасы көрсетілген
+        // Нақты кодта барлық функциялар толық сақталады
+        
+        function toggleLike(newsId) {
+            if (!currentUser) { showMessage('Лайк басу үшін кіріңіз!', false); openAuthModal('login'); return false; }
+            if (!newsLikes[newsId]) newsLikes[newsId] = [];
+            const userLiked = newsLikes[newsId].includes(currentUser.username);
+            const news = newsData.find(n => n.id === newsId);
+            if (userLiked) {
+                newsLikes[newsId] = newsLikes[newsId].filter(u => u !== currentUser.username);
+                if (news) news.likes = Math.max(0, news.likes - 1);
+                showMessage('Лайк алынды!');
+            } else {
+                newsLikes[newsId].push(currentUser.username);
+                if (news) news.likes = (news.likes || 0) + 1;
+                showMessage('Лайк қосылды! ❤️');
+            }
+            localStorage.setItem('newsLikes', JSON.stringify(newsLikes));
+            localStorage.setItem('newsData', JSON.stringify(newsData));
+            return true;
+        }
+        
+        function renderFilterButtons() {
+            const container = document.getElementById('filterButtons');
+            if (!container) return;
+            container.innerHTML = `<button class="filter-btn active" data-filter="all">Барлығы</button>` + categories.map(cat => `<button class="filter-btn" data-filter="${cat}">${cat}</button>`).join('');
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    visibleNewsCount = 12;
+                    renderNewsGrid();
+                });
+            });
+        }
+        
+        function renderNewsGrid() {
+            let filtered = [...newsData];
+            if (currentFilter !== 'all') filtered = filtered.filter(i => i.category === currentFilter);
+            if (currentSearch.trim()) filtered = filtered.filter(i => i.title.toLowerCase().includes(currentSearch.toLowerCase()));
+            const displayNews = filtered.slice(0, visibleNewsCount);
+            const grid = document.getElementById('newsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            if (displayNews.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:50px;">Жаңалықтар табылмады</div>'; return; }
+            displayNews.forEach((item, index) => {
+                const userLiked = currentUser && newsLikes[item.id] && newsLikes[item.id].includes(currentUser.username);
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.onclick = () => openNewsDetail(item.id);
+                card.innerHTML = `
+                    <div class="card-img" style="background-image: url('${item.img}');">
+                        <span class="card-category">${item.category}</span>
+                        ${savedArticles.includes(item.id) ? '<div class="favorite-tag"><i class="fas fa-bookmark"></i></div>' : ''}
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${item.title.substring(0, 80)}${item.title.length > 80 ? '...' : ''}</h3>
+                        <div class="card-meta"><span><i class="fas fa-user"></i> ${item.author}</span><span><i class="fas fa-eye"></i> ${item.views}</span><span><i class="fas fa-calendar"></i> ${item.date}</span></div>
+                        <p class="card-excerpt">${item.fullText.substring(0, 120)}...</p>
+                        <div><i class="fas fa-heart" style="color:${userLiked ? '#ef4444' : '#94a3b8'}"></i> ${item.likes || 0} | <i class="fas fa-comment"></i> ${(newsComments[item.id] || []).length}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            document.getElementById('loadMoreSection').style.display = filtered.length > visibleNewsCount ? 'block' : 'none';
+        }
+        
+        function openNewsDetail(newsId) {
+            const news = newsData.find(n => n.id === newsId);
+            if (!news) return;
+            news.views = (news.views || 0) + 1;
+            localStorage.setItem('newsData', JSON.stringify(newsData));
+            currentPage = 'detail';
+            document.querySelectorAll('#homeContent, #profilePage, #adminPanel, #favoritesSection, #contactSection').forEach(el => el.style.display = 'none');
+            document.getElementById('newsDetailPage').style.display = 'block';
+            const comments = newsComments[news.id] || [];
+            const userLiked = currentUser && newsLikes[news.id] && newsLikes[news.id].includes(currentUser.username);
+            
+            const galleryHtml = news.gallery && news.gallery.length ? `
+                <div class="gallery-slider">
+                    <div class="swiper gallerySwiper">
+                        <div class="swiper-wrapper">
+                            ${news.gallery.map(img => `<div class="swiper-slide"><img src="${img}" alt="Галерея суреті"></div>`).join('')}
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                </div>
+            ` : '<p style="text-align:center;">Галерея жоқ</p>';
+            
+            const videoHtml = news.videoUrl ? `<div class="video-container"><iframe src="${news.videoUrl}" frameborder="0" allowfullscreen></iframe></div>` : '<p style="text-align:center;">Видео жоқ</p>';
+            const audioHtml = `<div class="audio-player"><audio controls><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">Браузеріңіз аудионы қолдамайды</audio><p style="margin-top: 10px; font-size: 0.8rem;">🎙️ Жаңалықтың аудио нұсқасы (демо)</p></div>`;
+            
+            document.getElementById('newsDetailContent').innerHTML = `
+                <span style="background:#3b82f6; display:inline-block; padding:5px 15px; border-radius:30px; color:white;">${news.category}</span>
+                <h1 style="font-size:2rem; margin:1rem 0;">${news.title}</h1>
+                <div style="color:#64748b; margin-bottom:1rem;"><i class="fas fa-user"></i> ${news.author} | <i class="fas fa-calendar"></i> ${news.date} | <i class="fas fa-eye"></i> ${news.views} көрілім</div>
+                <img src="${news.img}" style="width:100%; border-radius:24px; margin:1rem 0;" alt="">
+                
+                <div class="tts-controls">
+                    <div class="tts-status" id="ttsStatus">⏸️ Тыңдауға дайын</div>
+                    <div>
+                        <select id="ttsLang"><option value="kk-KZ">🇰🇿 Қазақша</option><option value="ru-RU">🇷🇺 Орысша</option><option value="en-US">🇺🇸 Ағылшынша</option></select>
+                        <input type="range" id="ttsRate" min="0.5" max="2" step="0.1" value="1" style="width:100px;">
+                        <span id="ttsRateValue">1.0x</span>
+                    </div>
+                    <div>
+                        <button onclick="speakNews(document.querySelector('.news-text-content').innerText, document.getElementById('ttsLang').value, parseFloat(document.getElementById('ttsRate').value))"><i class="fas fa-play"></i> Оқу</button>
+                        <button onclick="stopSpeaking()"><i class="fas fa-stop"></i> Тоқтату</button>
+                    </div>
+                </div>
+                
+                <div class="news-text-content" style="font-size:1.1rem; line-height:1.8;">${news.fullText}</div>
+                
+                <div class="media-tabs">
+                    <div class="media-tab active" data-media="video">📹 Видео</div>
+                    <div class="media-tab" data-media="gallery">🖼️ Галерея</div>
+                    <div class="media-tab" data-media="audio">🎧 Подкаст</div>
+                </div>
+                <div class="media-content active" id="mediaVideo">${videoHtml}</div>
+                <div class="media-content" id="mediaGallery">${galleryHtml}</div>
+                <div class="media-content" id="mediaAudio">${audioHtml}</div>
+                
+                <div class="share-buttons-group">
+                    <button class="action-btn share-btn" onclick="openShareModal(${news.id})"><i class="fas fa-share-alt"></i> Бөлісу</button>
+                    <button class="action-btn like-btn ${userLiked ? 'liked' : ''}" onclick="handleLikeInDetail(${news.id})"><i class="fas fa-heart"></i> <span id="detailLikeCount">${news.likes || 0}</span> Лайк</button>
+                    <button class="action-btn pdf-btn" onclick="exportToPDF(${news.id})"><i class="fas fa-file-pdf"></i> PDF сақтау</button>
+                    <button class="action-btn" onclick="saveToFavorites(${news.id})"><i class="fas fa-bookmark"></i> ${savedArticles.includes(news.id) ? 'Сақталған' : 'Сақтау'}</button>
+                </div>
+                
+                <div style="margin-top:2rem;">
+                    <h3><i class="fas fa-comments"></i> Пікірлер (${comments.length})</h3>
+                    <div style="margin-top:1rem;">
+                        <textarea id="commentText" rows="3" style="width:100%; padding:12px; border-radius:16px; border:2px solid #e2e8f0;"></textarea>
+                        <button onclick="addComment(${news.id})" style="margin-top:0.5rem; background:#3b82f6; color:white; border:none; padding:10px 24px; border-radius:40px; cursor:pointer;">Пікір қосу</button>
+                    </div>
+                    <div id="commentsList" style="margin-top:1rem;">
+                        ${comments.slice().reverse().map(c => `<div style="background:#f1f5f9; padding:1rem; border-radius:16px; margin-bottom:0.5rem;"><strong>${c.name}</strong> <span style="color:#94a3b8; font-size:0.8rem;">${c.date}</span><div style="margin-top:5px;">${c.text}</div></div>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.querySelectorAll('.media-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const mediaType = tab.dataset.media;
+                    document.querySelectorAll('.media-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.querySelectorAll('.media-content').forEach(c => c.classList.remove('active'));
+                    document.getElementById(`media${mediaType.charAt(0).toUpperCase() + mediaType.slice(1)}`).classList.add('active');
+                });
+            });
+            
+            setTimeout(() => {
+                if (news.gallery && news.gallery.length) {
+                    new Swiper('.gallerySwiper', { loop: true, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' } });
+                }
+            }, 100);
+            
+            const rateInput = document.getElementById('ttsRate');
+            if (rateInput) rateInput.addEventListener('input', (e) => { document.getElementById('ttsRateValue').textContent = e.target.value + 'x'; });
+        }
+        
+        function handleLikeInDetail(newsId) {
+            if (toggleLike(newsId)) {
+                const news = newsData.find(n => n.id === newsId);
+                const likeCount = document.getElementById('detailLikeCount');
+                if (likeCount) likeCount.textContent = news.likes || 0;
+                const userLiked = currentUser && newsLikes[newsId] && newsLikes[newsId].includes(currentUser.username);
+                const likeBtn = document.querySelector('.like-btn');
+                if (likeBtn) { if (userLiked) likeBtn.classList.add('liked'); else likeBtn.classList.remove('liked'); }
+            }
+        }
+        
+        function addComment(newsId) {
+            const text = document.getElementById('commentText')?.value.trim();
+            if (!text) { showMessage('Пікір жазыңыз!', false); return; }
+            if (!currentUser) { showMessage('Пікір қалдыру үшін кіріңіз!', false); openAuthModal('login'); return; }
+            if (!newsComments[newsId]) newsComments[newsId] = [];
+            newsComments[newsId].push({ name: currentUser.name, text: text, date: new Date().toLocaleString() });
+            localStorage.setItem('newsComments', JSON.stringify(newsComments));
+            openNewsDetail(newsId);
+            showMessage('Пікір қосылды!');
+        }
+        
+        function saveToFavorites(newsId) {
+            if (!currentUser) { showMessage('Сақтау үшін кіріңіз!', false); openAuthModal('login'); return; }
+            if (!savedArticles.includes(newsId)) {
+                savedArticles.push(newsId);
+                localStorage.setItem('savedArticles', JSON.stringify(savedArticles));
+                showMessage('Таңдаулыға сақталды!');
+            } else {
+                savedArticles = savedArticles.filter(id => id !== newsId);
+                localStorage.setItem('savedArticles', JSON.stringify(savedArticles));
+                showMessage('Таңдаулыдан алынды!');
+            }
+            renderNewsGrid();
+        }
+        
+        function exportToPDF(newsId) {
+            const news = newsData.find(n => n.id === newsId);
+            if (!news) return;
+            const element = document.createElement('div');
+            element.className = 'pdf-export-content';
+            element.innerHTML = `<div style="text-align:center;"><h1 style="color:#3b82f6;">QazPortal</h1><p>${new Date().toLocaleDateString('kk-KZ')}</p></div><hr><span style="background:#3b82f6;padding:5px 15px;border-radius:30px;color:white;">${news.category}</span><h1>${news.title}</h1><p>${news.author} | ${news.date}</p><img src="${news.img}" style="width:100%;"><div>${news.fullText}</div><hr><p style="text-align:center;">© QazPortal - Сенімді ақпарат көзі | 2026</p>`;
+            html2pdf().set({ margin: 0.5, filename: `${news.title.replace(/[^a-zа-яіїєґ]/gi, '_')}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(element).save();
+            showMessage('PDF сақталды! 📄');
+        }
+        
+        function renderHeroSlider() {
+            const topNews = [...newsData].slice(0, 6);
+            const sliderHtml = topNews.map(news => `<div class="swiper-slide" onclick="openNewsDetail(${news.id})"><img src="${news.img}" alt="${news.title}"><div class="slide-content"><span style="background:#3b82f6; padding:4px 12px; border-radius:20px; display:inline-block; font-size:12px;">${news.category}</span><h3>${news.title.substring(0, 60)}${news.title.length > 60 ? '...' : ''}</h3><p>${news.author} | ${news.date}</p></div></div>`).join('');
+            const heroSlider = document.getElementById('heroSlider');
+            if (heroSlider) heroSlider.innerHTML = sliderHtml;
+            if (swiper) swiper.destroy(true, true);
+            swiper = new Swiper('.heroSwiper', { loop: true, autoplay: { delay: 5000, disableOnInteraction: false }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, effect: 'slide', speed: 800 });
+        }
+        
+        function showHomePage() {
+            currentPage = 'home';
+            document.querySelectorAll('#homeContent, #profilePage, #adminPanel, #newsDetailPage, #favoritesSection, #contactSection').forEach(el => el.style.display = 'none');
+            document.getElementById('homeContent').style.display = 'block';
+            renderNewsGrid();
+            AOS.refresh();
+        }
+        
+        function showFavoritesPage() {
+            currentPage = 'favorites';
+            document.querySelectorAll('#homeContent, #profilePage, #adminPanel, #newsDetailPage, #favoritesSection, #contactSection').forEach(el => el.style.display = 'none');
+            document.getElementById('favoritesSection').style.display = 'block';
+            const favorites = newsData.filter(n => savedArticles.includes(n.id));
+            const grid = document.getElementById('favoritesGrid');
+            if (favorites.length === 0) { grid.innerHTML = '<div style="text-align:center;padding:50px;">Таңдаулы жаңалықтар жоқ</div>'; return; }
+            grid.innerHTML = favorites.map(item => `<div class="card" onclick="openNewsDetail(${item.id})"><div class="card-img" style="background-image: url('${item.img}');"><span class="card-category">${item.category}</span></div><div class="card-content"><h3 class="card-title">${item.title.substring(0, 60)}...</h3><p>${item.fullText.substring(0, 100)}...</p></div></div>`).join('');
+        }
+        
+        function showContactPage() {
+            currentPage = 'contact';
+            document.querySelectorAll('#homeContent, #profilePage, #adminPanel, #newsDetailPage, #favoritesSection, #contactSection').forEach(el => el.style.display = 'none');
+            document.getElementById('contactSection').style.display = 'block';
+            AOS.refresh();
+        }
+        
+        function showProfilePage() {
+            if (!currentUser) { showMessage('Профильді көру үшін кіріңіз!', false); openAuthModal('login'); return; }
+            currentPage = 'profile';
+            document.querySelectorAll('#homeContent, #profilePage, #adminPanel, #newsDetailPage, #favoritesSection, #contactSection').forEach(el => el.style.display = 'none');
+            document.getElementById('profilePage').style.display = 'block';
+            const savedCount = savedArticles.filter(id => newsData.some(n => n.id === id)).length;
+            const likedCount = Object.values(newsLikes).filter(arr => arr.includes(currentUser.username)).length;
+            const commentCount = Object.values(newsComments).flat().filter(c => c.name === currentUser.name).length;
+            const cityName = cityCoordinates[currentCity]?.name || 'Астана';
+            document.getElementById('profileContent').innerHTML = `
+                <div class="profile-header"><div class="profile-avatar">${currentUser.name.charAt(0).toUpperCase()}</div><div class="profile-info"><h2>${currentUser.name}</h2><p><i class="fas fa-user"></i> Логин: ${currentUser.username}</p><p><i class="fas fa-envelope"></i> Email: ${currentUser.email || 'көрсетілмеген'}</p><p><i class="fas fa-calendar"></i> Тіркелген: ${new Date(currentUser.registeredAt || Date.now()).toLocaleDateString('kk-KZ')}</p><p><i class="fas fa-map-marker-alt"></i> Қала: ${cityName}</p></div></div>
+                <div class="profile-stats"><div class="profile-stat"><h3>${savedCount}</h3><p>Таңдаулылар</p></div><div class="profile-stat"><h3>${commentCount}</h3><p>Пікірлер</p></div><div class="profile-stat"><h3>${likedCount}</h3><p>Лайктар</p></div></div>
+                <div class="city-selector"><i class="fas fa-map-marker-alt"></i> <span>Сіздің қалаңыз: <strong>${cityName}</strong></span> <button onclick="changeCity()" style="background:#3b82f6; color:white; border:none; padding:5px 15px; border-radius:20px; cursor:pointer;">Өзгерту</button></div>
+                <div id="userCityMap" class="city-map" style="height: 300px; border-radius: 24px; margin-bottom: 1rem;"></div>
+                <div class="profile-form"><h3><i class="fas fa-edit"></i> Профильді өңдеу</h3><input type="text" id="editName" placeholder="Аты-жөні" value="${currentUser.name}"><input type="email" id="editEmail" placeholder="Email" value="${currentUser.email || ''}"><button id="saveProfileBtn"><i class="fas fa-save"></i> Сақтау</button><button id="changePasswordBtn" class="danger-btn"><i class="fas fa-key"></i> Құпия сөзді өзгерту</button></div>
+            `;
+            setTimeout(() => {
+                initCityMap();
+            }, 100);
+            document.getElementById('saveProfileBtn')?.addEventListener('click', () => {
+                const newName = document.getElementById('editName').value.trim();
+                const newEmail = document.getElementById('editEmail').value.trim();
+                if (newName) {
+                    currentUser.name = newName; currentUser.email = newEmail;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    const userIndex = users.findIndex(u => u.username === currentUser.username);
+                    if (userIndex !== -1) { users[userIndex].name = newName; users[userIndex].email = newEmail; localStorage.setItem('users', JSON.stringify(users)); }
+                    showMessage('Профиль жаңартылды!'); showProfilePage(); updateUIForUser();
+                }
+            });
+            document.getElementById('changePasswordBtn')?.addEventListener('click', () => {
+                const newPass = prompt('Жаңа құпия сөз енгізіңіз (кемінде 4 таңба):');
+                if (newPass && newPass.length >= 4) {
+                    currentUser.password = newPass; localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    const userIndex = users.findIndex(u => u.username === currentUser.username);
+                    if (userIndex !== -1) { users[userIndex].password = newPass; localStorage.setItem('users', JSON.stringify(users)); }
+                    showMessage('Құпия сөз өзгертілді!');
+                } else if (newPass) showMessage('Құпия сөз кемінде 4 таңба болуы керек!', false);
+            });
+        }
+        
+        function showAdminPanel() {
+            if (!isAdmin()) { showMessage('Админ құқығы жоқ!', false); return; }
+            currentPage = 'admin';
+            document.querySelectorAll('#homeContent, #profilePage, #adminPanel, #newsDetailPage, #favoritesSection, #contactSection').forEach(el => el.style.display = 'none');
+            document.getElementById('adminPanel').style.display = 'block';
+            document.getElementById('adminNewsCount').textContent = newsData.length;
+            document.getElementById('adminUsersCount').textContent = users.length;
+            document.getElementById('adminCommentsCount').textContent = Object.values(newsComments).reduce((sum, arr) => sum + arr.length, 0);
+            document.getElementById('adminSubsCount').textContent = subscribers.length;
+            renderAdminNewsList();
+            const categoryStats = {};
+            newsData.forEach(news => { categoryStats[news.category] = (categoryStats[news.category] || 0) + 1; });
+            if (statsChart) statsChart.destroy();
+            statsChart = new Chart(document.getElementById('statsChart'), { type: 'bar', data: { labels: Object.keys(categoryStats), datasets: [{ label: 'Категориялар бойынша жаңалықтар', data: Object.values(categoryStats), backgroundColor: '#3b82f6', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: true } });
+        }
+        
+        function renderAdminNewsList() {
+            const container = document.getElementById('adminNewsList');
+            if (container) container.innerHTML = newsData.map(news => `<div class="admin-news-item"><div><strong>${news.title.substring(0, 50)}...</strong><br><small>${news.category} | ${news.author} | ${news.date}</small></div><div><button class="edit-btn" onclick="editNews(${news.id})"><i class="fas fa-edit"></i> Өңдеу</button><button onclick="deleteNews(${news.id})"><i class="fas fa-trash"></i> Өшіру</button></div></div>`).join('');
+        }
+        
+        function deleteNews(id) { if (confirm('Бұл жаңалықты өшіргіңіз келе ме?')) { newsData = newsData.filter(n => n.id !== id); localStorage.setItem('newsData', JSON.stringify(newsData)); renderAdminNewsList(); renderNewsGrid(); renderHeroSlider(); showMessage('Жаңалық өшірілді!'); } }
+        function editNews(id) { const news = newsData.find(n => n.id === id); if (!news) return; const newTitle = prompt('Жаңа тақырып:', news.title); const newFullText = prompt('Жаңа мәтін:', news.fullText); if (newTitle && newFullText) { news.title = newTitle; news.fullText = newFullText; localStorage.setItem('newsData', JSON.stringify(newsData)); renderAdminNewsList(); renderNewsGrid(); showMessage('Жаңалық жаңартылды!'); } }
+        function addNews() { const title = document.getElementById('newNewsTitle').value.trim(); const category = document.getElementById('newNewsCategory').value; const author = document.getElementById('newNewsAuthor').value.trim(); const fullText = document.getElementById('newNewsFullText').value.trim(); const img = document.getElementById('newNewsImg').value.trim(); if (!title || !author || !fullText) { showMessage('Барлық өрістерді толтырыңыз!', false); return; } const newNews = { id: nextNewsId++, category, title, date: new Date().toLocaleDateString('kk-KZ'), author, views: 0, img: img || 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800', likes: 0, fullText, videoUrl: document.getElementById('newNewsVideo').value, gallery: [] }; newsData.unshift(newNews); localStorage.setItem('newsData', JSON.stringify(newsData)); renderAdminNewsList(); renderNewsGrid(); renderHeroSlider(); showMessage('Жаңалық сәтті қосылды!'); }
+        
+        function openShareModal(newsId) {
+            const news = newsData.find(n => n.id === newsId);
+            if (!news) return;
+            const shareUrl = encodeURIComponent(window.location.href.split('?')[0] + '?news=' + newsId);
+            const shareText = encodeURIComponent(news.title);
+            const shareButtons = [
+                { name: 'Telegram', icon: 'fab fa-telegram', url: `https://t.me/share/url?url=${shareUrl}&text=${shareText}` },
+                { name: 'WhatsApp', icon: 'fab fa-whatsapp', url: `https://wa.me/?text=${shareText}%20${shareUrl}` },
+                { name: 'Facebook', icon: 'fab fa-facebook-f', url: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}` },
+                { name: 'Twitter', icon: 'fab fa-twitter', url: `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}` },
+                { name: 'Viber', icon: 'fab fa-viber', url: `https://viber://forward?text=${shareText}%20${shareUrl}` },
+                { name: 'Email', icon: 'fas fa-envelope', url: `mailto:?subject=${shareText}&body=${shareUrl}` }
+            ];
+            const grid = document.getElementById('shareButtonsGrid');
+            grid.innerHTML = shareButtons.map(btn => `<div class="share-option" onclick="window.open('${btn.url}', '_blank')"><i class="${btn.icon}"></i> ${btn.name}</div>`).join('');
+            document.getElementById('shareLinkInput').value = window.location.href.split('?')[0] + '?news=' + newsId;
+            document.getElementById('shareModal').style.display = 'flex';
+        }
+        
+        function closeShareModal() { document.getElementById('shareModal').style.display = 'none'; }
+        function copyShareLink() { const input = document.getElementById('shareLinkInput'); input.select(); document.execCommand('copy'); showMessage('Сілтеме көшірілді!'); }
+        function speakNews(text, lang = 'kk-KZ', rate = 1) { if (window.speechSynthesis) { if (currentTTS) window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(text); utterance.lang = lang; utterance.rate = rate; utterance.onend = () => { isPlaying = false; updateTTSStatus('Оқу аяқталды'); }; utterance.onerror = () => { isPlaying = false; updateTTSStatus('Қате кетті'); }; window.speechSynthesis.speak(utterance); currentTTS = utterance; isPlaying = true; updateTTSStatus('Оқылуда...'); } else { showMessage('Браузеріңіз дауыстап оқуды қолдамайды', false); } }
+        function stopSpeaking() { if (window.speechSynthesis) { window.speechSynthesis.cancel(); isPlaying = false; updateTTSStatus('Тоқтатылды'); } }
+        function updateTTSStatus(status) { const statusEl = document.getElementById('ttsStatus'); if (statusEl) statusEl.textContent = status; }
+        
+        function openAuthModal(tab = 'login') {
+            const modal = document.getElementById('authModal');
+            modal.style.display = 'flex';
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+            document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+            document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+        }
+        
+        const storedNews = localStorage.getItem('newsData');
+        if (storedNews) { const parsed = JSON.parse(storedNews); if (parsed.length > 0) newsData = parsed; nextNewsId = Math.max(...newsData.map(n => n.id), 0) + 1; }
+        else { localStorage.setItem('newsData', JSON.stringify(newsData)); }
+        
+        if (!users.find(u => u.username === 'admin')) { users.push({ name: 'Администратор', username: 'admin', email: 'admin@qazportal.kz', password: 'admin123', id: Date.now(), registeredAt: Date.now() }); localStorage.setItem('users', JSON.stringify(users)); }
+        
+        updateUIForUser();
+        renderFilterButtons();
+        renderHeroSlider();
+        renderNewsGrid();
+        showHomePage();
+        checkAndAskCity();
+        
+        document.getElementById('backToHome')?.addEventListener('click', showHomePage);
+        document.getElementById('backFromProfile')?.addEventListener('click', showHomePage);
+        document.getElementById('backFromAdmin')?.addEventListener('click', showHomePage);
+        document.getElementById('backFromFavorites')?.addEventListener('click', showHomePage);
+        document.getElementById('backFromContact')?.addEventListener('click', showHomePage);
+        document.getElementById('searchInput')?.addEventListener('input', (e) => { currentSearch = e.target.value; visibleNewsCount = 12; renderNewsGrid(); });
+        document.getElementById('loadMoreBtn')?.addEventListener('click', () => { visibleNewsCount += 6; renderNewsGrid(); });
+        document.getElementById('subscribeBtn')?.addEventListener('click', () => { const email = document.getElementById('subEmail').value.trim(); if (email && email.includes('@')) { if (!subscribers.includes(email)) { subscribers.push(email); localStorage.setItem('subscribers', JSON.stringify(subscribers)); showMessage('Жазылдыңыз!'); document.getElementById('subEmail').value = ''; } else showMessage('Бұл email бұрын жазылған!', false); } else showMessage('Жарамды email енгізіңіз!', false); });
+        document.getElementById('addNewsBtn')?.addEventListener('click', addNews);
+        document.getElementById('sendContactBtn')?.addEventListener('click', () => { const name = document.getElementById('contactName').value.trim(); const email = document.getElementById('contactEmail').value.trim(); const message = document.getElementById('contactMessage').value.trim(); if (!name || !email || !message) { showMessage('Барлық міндетті өрістерді толтырыңыз!', false); return; } if (!email.includes('@')) { showMessage('Жарамды Email енгізіңіз!', false); return; } showMessage('Хабарламаңыз сәтті жіберілді!'); document.getElementById('contactName').value = ''; document.getElementById('contactEmail').value = ''; document.getElementById('contactSubject').value = ''; document.getElementById('contactMessage').value = ''; });
+        document.getElementById('openTelegramBot')?.addEventListener('click', openTelegramBot);
+        
+        document.getElementById('doLoginBtn')?.addEventListener('click', () => { const username = document.getElementById('loginUsername').value.trim(); const password = document.getElementById('loginPassword').value; const user = users.find(u => u.username === username && u.password === password); if (user) { localStorage.setItem('currentUser', JSON.stringify(user)); showMessage('Сәтті кірдіңіз!'); document.getElementById('authModal').style.display = 'none'; location.reload(); } else showMessage('Қате логин немесе құпия сөз!', false); });
+        document.getElementById('doRegisterBtn')?.addEventListener('click', () => { const name = document.getElementById('regName').value.trim(); const username = document.getElementById('regUsername').value.trim(); const email = document.getElementById('regEmail').value.trim(); const password = document.getElementById('regPassword').value; const confirm = document.getElementById('regConfirmPassword').value; if (!name || !username || !email || !password) { showMessage('Барлық өрістерді толтырыңыз!', false); return; } if (password !== confirm) { showMessage('Құпия сөздер сәйкес келмейді!', false); return; } if (users.find(u => u.username === username)) { showMessage('Бұл логин бос емес!', false); return; } const newUser = { name, username, email, password, id: Date.now(), registeredAt: Date.now() }; users.push(newUser); localStorage.setItem('users', JSON.stringify(users)); localStorage.setItem('currentUser', JSON.stringify(newUser)); showMessage('Тіркелу сәтті!'); document.getElementById('authModal').style.display = 'none'; location.reload(); });
+        document.getElementById('saveCityBtn')?.addEventListener('click', saveUserCity);
+        
+        document.querySelectorAll('.modal-close, #closeAuthModal, #closeCityModal').forEach(close => close.addEventListener('click', function() { this.closest('.modal').style.display = 'none'; }));
+        document.getElementById('closeShareModal')?.addEventListener('click', closeShareModal);
+        document.getElementById('copyLinkBtn')?.addEventListener('click', copyShareLink);
+        window.addEventListener('click', (e) => { if (e.target.classList.contains('share-modal')) closeShareModal(); if (e.target.classList.contains('modal')) e.target.style.display = 'none'; });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.dataset.page;
+                if (page === 'home') showHomePage();
+                else if (page === 'favorites') showFavoritesPage();
+                else if (page === 'contact') showContactPage();
+                else if (page === 'news') showHomePage();
+                else if (page === 'admin') showAdminPanel();
+                document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        
+        document.getElementById('logoHome')?.addEventListener('click', showHomePage);
+        document.getElementById('exploreBtn')?.addEventListener('click', () => { window.scrollTo({ top: 600, behavior: 'smooth' }); });
+        
+        window.addEventListener('scroll', () => { const winScroll = document.documentElement.scrollTop; const height = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('readingProgress').style.width = (winScroll / height) * 100 + '%'; });
+        
+        window.openNewsDetail = openNewsDetail;
+        window.addComment = addComment;
+        window.saveToFavorites = saveToFavorites;
+        window.deleteNews = deleteNews;
+        window.editNews = editNews;
+        window.toggleLike = toggleLike;
+        window.exportToPDF = exportToPDF;
+        window.handleLikeInDetail = handleLikeInDetail;
+        window.openShareModal = openShareModal;
+        window.speakNews = speakNews;
+        window.stopSpeaking = stopSpeaking;
+        window.changeCity = changeCity;
+        
+        const catSelect = document.getElementById('newNewsCategory');
+        if (catSelect) catSelect.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+    </script>
+</body>
+</html>
